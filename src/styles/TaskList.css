@@ -1,0 +1,303 @@
+
+
+.task-list-section {
+  margin-top: 25px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #eeeaf5;
+  border-radius: 15px;
+}
+
+.task-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.task-list-heading h2 {
+  font-size: 19px;
+  color: #29243b;
+}
+
+.task-list-heading span {
+  background: #eee8ff;
+  color: #7653d6;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border: 1px solid #eeeaf5;
+  border-radius: 10px;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-content input {
+  width: 17px;
+  height: 17px;
+  accent-color: #7653d6;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-content span {
+  font-size: 14px;
+  color: #403b50;
+}
+
+.task-item.completed .task-content span {
+  text-decoration: line-through;
+  color: #aaa4b8;
+}
+
+.delete-btn,
+.edit-btn,
+.save-btn,
+.cancel-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-btn {
+  background: #fff0f0;
+  color: #e05252;
+}
+
+.delete-btn:hover {
+  background: #ffe0e0;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.edit-btn {
+  background: #eee8ff;
+  color: #7653d6;
+}
+
+.edit-btn:hover {
+  background: #e1d8fb;
+}
+
+.save-btn {
+  background: #7653d6;
+  color: #ffffff;
+}
+
+.save-btn:hover {
+  background: #6240bd;
+}
+
+.cancel-btn {
+  background: #f0eef5;
+  color: #6b6580;
+}
+
+.cancel-btn:hover {
+  background: #e5e1ee;
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #7653d6;
+  border-radius: 8px;
+  outline: none;
+  box-shadow: 0 0 0 3px #eee8ff;
+  color: #29243b;
+}
+
+.status-badge {
+  font-style: normal;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.status-badge.pending {
+  background: #fff4e5;
+  color: #d9822b;
+}
+
+.status-badge.done {
+  background: #e6f7ee;
+  color: #2f9e62;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  color: #9993a8;
+}
+
+.empty-state h3 {
+  color: #403b50;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 13px;
+}
+
+@media (max-width: 550px) {
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-actions {
+    justify-content: flex-end;
+  }
+
+  .task-content {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---- Task text, meta, priority, due date, overdue ---- */
+
+.task-content {
+  flex: 1;
+}
+
+.task-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 14px;
+  color: #403b50;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #aaa4b8;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-meta em {
+  font-style: normal;
+  font-size: 11px;
+}
+
+.task-item {
+  border-left: 4px solid #eeeaf5;
+}
+
+.task-item.priority-low {
+  border-left-color: #4fb98a;
+}
+
+.task-item.priority-medium {
+  border-left-color: #e9b043;
+}
+
+.task-item.priority-high {
+  border-left-color: #e05252;
+}
+
+.priority-badge {
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.priority-badge.low {
+  background: #e6f7ee;
+  color: #2f9e62;
+}
+
+.priority-badge.medium {
+  background: #fff4dc;
+  color: #b8860b;
+}
+
+.priority-badge.high {
+  background: #ffe9e9;
+  color: #d03c3c;
+}
+
+.due-date {
+  color: #6b6580;
+}
+
+.due-date.overdue-text {
+  color: #d03c3c;
+  font-weight: 700;
+}
+
+.overdue-badge {
+  background: #d03c3c;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.task-item.overdue {
+  background: #fff6f6;
+  border-color: #f5c9c9;
+  border-left-color: #d03c3c;
+}
+
+.edit-fields {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.edit-fields .edit-input {
+  flex: 1;
+  min-width: 160px;
+}
+
+.edit-date,
+.edit-priority {
+  padding: 9px 10px;
+  border: 1px solid #e5e0ee;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #29243b;
+}

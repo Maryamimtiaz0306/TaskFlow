@@ -1,0 +1,42 @@
+.task-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-title {
+  width: 62px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #9993a8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-btn {
+  border: 1px solid #e5e0ee;
+  background: #ffffff;
+  color: #6b6580;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.filter-btn:hover {
+  background: #f5f2fc;
+}
+
+.filter-btn.active {
+  background: #7653d6;
+  border-color: #7653d6;
+  color: #ffffff;
+}

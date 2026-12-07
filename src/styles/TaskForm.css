@@ -1,0 +1,81 @@
+
+.task-form-section {
+  margin-top: 35px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #eeeaf5;
+  border-radius: 15px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  color: #29243b;
+}
+
+.section-heading p {
+  margin-top: 7px;
+  font-size: 13px;
+  color: #9993a8;
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.task-form .title-input {
+  flex: 1;
+  min-width: 180px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #e5e0ee;
+  border-radius: 9px;
+  outline: none;
+  color: #29243b;
+}
+
+.task-form .date-input,
+.task-form .priority-select {
+  padding: 14px 12px;
+  border: 1px solid #e5e0ee;
+  border-radius: 9px;
+  outline: none;
+  color: #29243b;
+  background: #ffffff;
+}
+
+.task-form input:focus,
+.task-form select:focus {
+  border-color: #7653d6;
+  box-shadow: 0 0 0 3px #eee8ff;
+}
+
+.task-form button {
+  border: none;
+  border-radius: 9px;
+  background: #7653d6;
+  color: white;
+  padding: 0 22px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.task-form button:hover {
+  background: #6240bd;
+}
+
+@media (max-width: 550px) {
+  .task-form {
+    flex-direction: column;
+  }
+
+  .task-form .title-input {
+    min-width: 0;
+  }
+
+  .task-form button {
+    padding: 13px;
+  }
+}
