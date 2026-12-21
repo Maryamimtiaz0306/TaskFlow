@@ -1,0 +1,53 @@
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.overview-panel {
+  background: #ffffff;
+  border: 1px solid #eeeaf5;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.overview-panel h2 { font-size: 17px; margin-bottom: 14px; }
+.overview-panel p { color: #6f697d; font-size: 13px; line-height: 1.5; }
+.progress-value { display: block; font-size: 42px; color: #7653d6; }
+
+.progress-track {
+  height: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  background: #eee8ff;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #7653d6;
+  transition: width 0.3s ease;
+}
+
+.high-list { list-style: none; max-height: 190px; overflow-y: auto; }
+
+.high-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 0;
+  border-top: 1px solid #eeeaf5;
+  font-size: 14px;
+}
+
+.high-list label { display: flex; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.high-list input { accent-color: #7653d6; }
+.high-list em { font-size: 12px; font-style: normal; color: #6f697d; }
+.high-list em.late { color: #c53d3d; }
+.high-list li.done span { text-decoration: line-through; color: #898397; }
+
+@media (max-width: 900px) {
+  .overview-grid { grid-template-columns: minmax(0, 1fr); }
+}

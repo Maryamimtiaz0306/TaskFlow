@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PRIORITIES, PRIORITY_LABELS } from "../utils/taskUtils";
+import { PRIORITIES, PRIORITY_LABELS, REMINDER_OPTIONS } from "../utils/taskUtils";
 import "../styles/TaskForm.css";
 
 function TaskForm({ onAddTask }) {
@@ -7,6 +7,7 @@ function TaskForm({ onAddTask }) {
   const [taskTitle, setTaskTitle] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [priority, setPriority] = useState("medium");
+  const [remindDays, setRemindDays] = useState(3);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -18,12 +19,14 @@ function TaskForm({ onAddTask }) {
     onAddTask({
       title: taskTitle.trim(),
       dueDate,
-      priority
+      priority,
+      remindDays
     });
 
     setTaskTitle("");
     setDueDate("");
     setPriority("medium");
+    setRemindDays(3);
   };
 
   return (
@@ -63,6 +66,17 @@ function TaskForm({ onAddTask }) {
             <option key={p} value={p}>
               {PRIORITY_LABELS[p]} priority
             </option>
+          ))}
+        </select>
+
+        <select
+          className="priority-select reminder-select"
+          value={remindDays}
+          onChange={(e) => setRemindDays(Number(e.target.value))}
+          aria-label="Reminder"
+        >
+          {REMINDER_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
 

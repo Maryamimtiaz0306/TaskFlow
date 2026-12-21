@@ -34,6 +34,14 @@
   gap: 12px;
 }
 
+.task-item.today { background: #fff8ec; }
+.task-item.upcoming { background: #f5f2ff; }
+.edit-fields { flex-wrap: wrap; }
+.reminder-badge { font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; }
+.reminder-badge.overdue { background: #c53d3d; color: #fff; }
+.reminder-badge.today { background: #ffe2ad; color: #6b4100; }
+.reminder-badge.upcoming { background: #e4dbff; color: #4a2fa3; }
+
 .task-item {
   display: flex;
   justify-content: space-between;

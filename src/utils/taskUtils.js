@@ -20,6 +20,39 @@ export function isOverdue(task) {
   return Boolean(task.dueDate) && !task.completed && task.dueDate < getToday();
 }
 
+// How many days before the due date a reminder starts (-1 = reminder off)
+export const REMINDER_OPTIONS = [
+  { value: -1, label: "No early reminder" },
+  { value: 1, label: "Remind 1 day before" },
+  { value: 3, label: "Remind 3 days before" },
+  { value: 7, label: "Remind 7 days before" }
+];
+
+const DEFAULT_REMINDER = 3;
+
+// Whole days between two "YYYY-MM-DD" strings (UTC avoids clock changes)
+export function daysBetween(from, to) {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+}
+
+// "overdue", "today", "upcoming" or "" (nothing to remind about)
+export function getReminderStatus(task, today = getToday()) {
+  if (!task.dueDate || task.completed) return "";
+  const days = daysBetween(today, task.dueDate);
+  if (days < 0) return "overdue";
+  if (days === 0) return "today";
+  return days <= task.remindDays ? "upcoming" : "";
+}
+
+export function getReminderText(task, today = getToday()) {
+  const status = getReminderStatus(task, today);
+  if (!status) return "";
+  if (status === "today") return "Due today";
+  const days = Math.abs(daysBetween(today, task.dueDate));
+  const unit = days === 1 ? "day" : "days";
+  return status === "overdue" ? `Overdue by ${days} ${unit}` : `Due in ${days} ${unit}`;
+}
+
 // Show a due date like "12 Dec 2026"
 export function formatDate(dateString) {
   if (!dateString) return "";
@@ -39,6 +72,9 @@ export function normalizeTask(task) {
     title: String(task.title ?? ""),
     completed: Boolean(task.completed),
     dueDate: typeof task.dueDate === "string" ? task.dueDate : "",
-    priority: PRIORITIES.includes(task.priority) ? task.priority : "medium"
+    priority: PRIORITIES.includes(task.priority) ? task.priority : "medium",
+    remindDays: REMINDER_OPTIONS.some((o) => o.value === task.remindDays)
+      ? task.remindDays
+      : DEFAULT_REMINDER
   };
 }

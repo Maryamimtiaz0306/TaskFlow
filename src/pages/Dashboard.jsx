@@ -3,9 +3,11 @@ import { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import TaskStats from "../components/TaskStats";
+import ProgressOverview from "../components/ProgressOverview";
 import TaskForm from "../components/TaskForm";
 import TaskList from "../components/TaskList";
-import { isOverdue, normalizeTask } from "../utils/taskUtils";
+import Reminders from "../components/Reminders";
+import { getReminderStatus, getToday, isOverdue, normalizeTask } from "../utils/taskUtils";
 
 import "../styles/Dashboard.css";
 
@@ -27,6 +29,13 @@ function Dashboard() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
 
+  // Re-check the date every minute so reminders change at midnight
+  const [, setToday] = useState(getToday);
+  useEffect(() => {
+    const timer = setInterval(() => setToday(getToday()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+
   // Save every task whenever tasks change
   useEffect(() => {
     try {
@@ -40,13 +49,14 @@ function Dashboard() {
   }, [tasks]);
 
   // Add new task
-  const handleAddTask = ({ title, dueDate, priority }) => {
+  const handleAddTask = ({ title, dueDate, priority, remindDays }) => {
     const newTask = {
       id: Date.now(),
       title,
       completed: false,
       dueDate,
-      priority
+      priority,
+      remindDays
     };
 
     setTasks((previousTasks) => [...previousTasks, newTask]);
@@ -86,7 +96,10 @@ function Dashboard() {
 
     if (statusFilter === "completed" && !task.completed) return false;
     if (statusFilter === "pending" && task.completed) return false;
-    if (statusFilter === "overdue" && !isOverdue(task)) return false;
+    if (
+      ["today", "upcoming", "overdue"].includes(statusFilter) &&
+      getReminderStatus(task) !== statusFilter
+    ) return false;
 
     if (priorityFilter !== "all" && task.priority !== priorityFilter) {
       return false;
@@ -132,12 +145,16 @@ function Dashboard() {
             </div>
           </div>
 
+          <Reminders tasks={tasks} />
+
           <TaskStats
             totalTasks={totalTasks}
             completedTasks={completedTasks}
             pendingTasks={pendingTasks}
             overdueTasks={overdueTasks}
           />
+
+          <ProgressOverview tasks={tasks} onToggle={handleToggleTask} />
 
           <TaskForm onAddTask={handleAddTask} />
 

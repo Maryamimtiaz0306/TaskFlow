@@ -3,8 +3,10 @@ import { useState } from "react";
 import {
   PRIORITIES,
   PRIORITY_LABELS,
+  REMINDER_OPTIONS,
   formatDate,
-  isOverdue
+  getReminderStatus,
+  getReminderText
 } from "../utils/taskUtils";
 
 function TaskItem({ task, onToggle, onDelete, onEdit }) {
@@ -13,14 +15,17 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
   const [editTitle, setEditTitle] = useState(task.title);
   const [editDate, setEditDate] = useState(task.dueDate);
   const [editPriority, setEditPriority] = useState(task.priority);
+  const [editRemind, setEditRemind] = useState(task.remindDays);
 
-  const overdue = isOverdue(task);
+  const reminder = getReminderStatus(task);
+  const overdue = reminder === "overdue";
 
   // Start editing
   const startEditing = () => {
     setEditTitle(task.title);
     setEditDate(task.dueDate);
     setEditPriority(task.priority);
+    setEditRemind(task.remindDays);
     setIsEditing(true);
   };
 
@@ -40,7 +45,8 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
     onEdit(task.id, {
       title: trimmed,
       dueDate: editDate,
-      priority: editPriority
+      priority: editPriority,
+      remindDays: editRemind
     });
     setIsEditing(false);
   };
@@ -55,7 +61,7 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
     <div
       className={`task-item priority-${task.priority} ${
         task.completed ? "completed" : ""
-      } ${overdue ? "overdue" : ""}`}
+      } ${reminder}`}
     >
 
       {isEditing ? (
@@ -88,6 +94,16 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
               </option>
             ))}
           </select>
+          <select
+            className="edit-priority"
+            value={editRemind}
+            onChange={(e) => setEditRemind(Number(e.target.value))}
+            aria-label="Edit reminder"
+          >
+            {REMINDER_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
         </div>
 
       ) : (
@@ -118,8 +134,10 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
                 </em>
               )}
 
-              {overdue && (
-                <em className="overdue-badge">Overdue</em>
+              {reminder && (
+                <em className={`reminder-badge ${reminder}`}>
+                  {getReminderText(task)}
+                </em>
               )}
             </div>
           </div>

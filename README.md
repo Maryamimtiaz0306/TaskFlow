@@ -60,6 +60,23 @@ Tasks are saved using the `taskflow-tasks` localStorage key.
 
 Helper functions live in `src/utils/taskUtils.js`.
 
+## Reminders and due-date notifications
+
+- Each task has a reminder setting (off, 1, 3 or 7 days before), saved in localStorage
+- Reminder panel for overdue, due today and upcoming tasks
+- Filters for Due today, Upcoming and Overdue
+- "Upcoming" means the due date is within that task's reminder period
+- Older saved tasks get a 3-day reminder
+- Test with sample dates: `npm test`
+
 ## Project
 
 Developed as part of the React Task Manager internship project.
+
+
+## Task 4 (Beginner) – Dashboard
+
+- Total, completed, pending and overdue counts
+- Progress bar showing the percentage of tasks completed
+- Separate high-priority task list
+- Updates immediately when tasks are added, edited, completed or deleted

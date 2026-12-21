@@ -5,6 +5,8 @@ const STATUS_FILTERS = [
   { value: "all", label: "All" },
   { value: "pending", label: "Pending" },
   { value: "completed", label: "Completed" },
+  { value: "today", label: "Due today" },
+  { value: "upcoming", label: "Upcoming" },
   { value: "overdue", label: "Overdue" }
 ];
 

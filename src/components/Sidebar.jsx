@@ -1,5 +1,5 @@
 
-import "../styles/Sidebar.css";
+import "../styles/sidebar.css";
 
 function Sidebar() {
   return (
