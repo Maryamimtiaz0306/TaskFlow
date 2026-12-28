@@ -6,6 +6,8 @@ import TaskStats from "../components/TaskStats";
 import ProgressOverview from "../components/ProgressOverview";
 import TaskForm from "../components/TaskForm";
 import TaskList from "../components/TaskList";
+import Toast from "../components/Toast";
+import ConfirmDialog from "../components/ConfirmDialog";
 import Reminders from "../components/Reminders";
 import { getReminderStatus, getToday, isOverdue, normalizeTask } from "../utils/taskUtils";
 
@@ -24,6 +26,22 @@ function Dashboard() {
       return [];
     }
   });
+
+  // Success / error messages and the delete confirmation
+  const [toasts, setToasts] = useState([]);
+  const [taskToDelete, setTaskToDelete] = useState(null);
+
+  const closeToast = (id) =>
+    setToasts((previous) => previous.filter((toast) => toast.id !== id));
+
+  const notify = (type, message) => {
+    const id = Date.now() + Math.random();
+    setToasts((previous) => [
+      ...previous.filter((toast) => toast.message !== message).slice(-2),
+      { id, type, message }
+    ]);
+    setTimeout(() => closeToast(id), 4000);
+  };
 
   // Status and priority filters
   const [statusFilter, setStatusFilter] = useState("all");
@@ -44,15 +62,16 @@ function Dashboard() {
         JSON.stringify(tasks)
       );
     } catch {
-      console.error("Unable to save tasks");
+      setTimeout(() => notify("error", "Could not save your tasks. Browser storage may be full or blocked."), 0);
     }
   }, [tasks]);
 
   // Add new task
-  const handleAddTask = ({ title, dueDate, priority, remindDays }) => {
+  const handleAddTask = ({ title, description, dueDate, priority, remindDays }) => {
     const newTask = {
       id: Date.now(),
       title,
+      description,
       completed: false,
       dueDate,
       priority,
@@ -60,10 +79,15 @@ function Dashboard() {
     };
 
     setTasks((previousTasks) => [...previousTasks, newTask]);
+    notify("success", `Task "${title}" was added.`);
   };
 
   // Toggle task status
   const handleToggleTask = (id) => {
+    const task = tasks.find((item) => item.id === id);
+    if (task) {
+      notify("success", task.completed ? "Task moved back to pending." : "Task marked as completed.");
+    }
     setTasks((previousTasks) =>
       previousTasks.map((task) =>
         task.id === id
@@ -74,14 +98,21 @@ function Dashboard() {
   };
 
   // Delete task
-  const handleDeleteTask = (id) => {
+  const askToDelete = (id) => {
+    setTaskToDelete(tasks.find((task) => task.id === id) || null);
+  };
+
+  const confirmDelete = () => {
     setTasks((previousTasks) =>
-      previousTasks.filter((task) => task.id !== id)
+      previousTasks.filter((task) => task.id !== taskToDelete.id)
     );
+    notify("success", `Task "${taskToDelete.title}" was deleted.`);
+    setTaskToDelete(null);
   };
 
   // Edit task (title, due date and priority)
   const handleEditTask = (id, updates) => {
+    notify("success", "Task updated successfully.");
     setTasks((previousTasks) =>
       previousTasks.map((task) =>
         task.id === id
@@ -122,6 +153,16 @@ function Dashboard() {
   return (
     <div className="dashboard">
 
+      <Toast toasts={toasts} onClose={closeToast} />
+
+      {taskToDelete && (
+        <ConfirmDialog
+          task={taskToDelete}
+          onConfirm={confirmDelete}
+          onCancel={() => setTaskToDelete(null)}
+        />
+      )}
+
       <Header />
 
       <div className="dashboard-layout">
@@ -156,7 +197,7 @@ function Dashboard() {
 
           <ProgressOverview tasks={tasks} onToggle={handleToggleTask} />
 
-          <TaskForm onAddTask={handleAddTask} />
+          <TaskForm onAddTask={handleAddTask} notify={notify} />
 
           <TaskList
             tasks={filteredTasks}
@@ -166,8 +207,13 @@ function Dashboard() {
             onStatusFilterChange={setStatusFilter}
             onPriorityFilterChange={setPriorityFilter}
             onToggle={handleToggleTask}
-            onDelete={handleDeleteTask}
+            onDelete={askToDelete}
             onEdit={handleEditTask}
+            notify={notify}
+            onClearFilters={() => {
+              setStatusFilter("all");
+              setPriorityFilter("all");
+            }}
           />
 
         </main>

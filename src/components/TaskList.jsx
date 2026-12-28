@@ -12,7 +12,9 @@ function TaskList({
   onPriorityFilterChange,
   onToggle,
   onDelete,
-  onEdit
+  onEdit,
+  onClearFilters,
+  notify
 }) {
 
   // Empty state messages
@@ -37,6 +39,11 @@ function TaskList({
             ? "No tasks match the selected filters. Try changing them."
             : "Nothing to show."}
         </p>
+        {isFiltered && (
+          <button className="clear-filters" onClick={onClearFilters}>
+            Clear filters
+          </button>
+        )}
       </div>
     );
   };
@@ -74,6 +81,7 @@ function TaskList({
               onToggle={onToggle}
               onDelete={onDelete}
               onEdit={onEdit}
+              notify={notify}
             />
           ))}
 

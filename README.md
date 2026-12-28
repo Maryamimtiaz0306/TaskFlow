@@ -80,3 +80,14 @@ Developed as part of the React Task Manager internship project.
 - Progress bar showing the percentage of tasks completed
 - Separate high-priority task list
 - Updates immediately when tasks are added, edited, completed or deleted
+
+
+## Validation and user feedback
+
+- Title is required (3-60 characters); spaces-only titles are rejected
+- Description is optional, but must be 5-200 characters if entered
+- The same rules apply when adding and editing a task
+- Error messages appear under the fields; success and error messages appear as pop-up messages
+- A confirmation window appears before a task is deleted
+- Helpful messages appear when there are no tasks or no tasks match a filter
+- Run `npm test` for the date and validation tests

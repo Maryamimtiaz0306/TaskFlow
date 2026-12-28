@@ -70,6 +70,7 @@ export function normalizeTask(task) {
   return {
     id: task.id,
     title: String(task.title ?? ""),
+    description: String(task.description ?? ""),
     completed: Boolean(task.completed),
     dueDate: typeof task.dueDate === "string" ? task.dueDate : "",
     priority: PRIORITIES.includes(task.priority) ? task.priority : "medium",
@@ -77,4 +78,33 @@ export function normalizeTask(task) {
       ? task.remindDays
       : DEFAULT_REMINDER
   };
+}
+
+export const TITLE_MIN = 3;
+export const TITLE_MAX = 60;
+export const DESCRIPTION_MIN = 5;
+export const DESCRIPTION_MAX = 200;
+
+// Returns an object of error messages; an empty object means the task is valid.
+// Title: required, 3-60 characters. Description: optional, 5-200 characters.
+export function validateTask({ title = "", description = "" }) {
+  const errors = {};
+  const cleanTitle = title.trim();
+  const cleanDescription = description.trim();
+
+  if (cleanTitle === "") {
+    errors.title = "Task title is required.";
+  } else if (cleanTitle.length < TITLE_MIN) {
+    errors.title = `Title must be at least ${TITLE_MIN} characters.`;
+  } else if (cleanTitle.length > TITLE_MAX) {
+    errors.title = `Title must be ${TITLE_MAX} characters or fewer.`;
+  }
+
+  if (cleanDescription !== "" && cleanDescription.length < DESCRIPTION_MIN) {
+    errors.description = `Description must be at least ${DESCRIPTION_MIN} characters, or leave it empty.`;
+  } else if (cleanDescription.length > DESCRIPTION_MAX) {
+    errors.description = `Description must be ${DESCRIPTION_MAX} characters or fewer.`;
+  }
+
+  return errors;
 }

@@ -1,0 +1,64 @@
+/* Inline validation */
+.field { flex: 1 1 100%; min-width: 0; }
+.field textarea,
+.edit-fields textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 1px solid #e5e0ee;
+  border-radius: 9px;
+  outline: none;
+  resize: vertical;
+  font: inherit;
+  color: #29243b;
+}
+.field textarea:focus, .edit-fields textarea:focus {
+  border-color: #7653d6;
+  box-shadow: 0 0 0 3px #eee8ff;
+}
+.invalid, .task-form .invalid { border-color: #c53d3d !important; background: #fff8f8; }
+.field-error { margin-top: 6px; font-size: 12px; font-weight: 600; color: #c53d3d; }
+.char-count { margin-top: 5px; font-size: 11px; color: #9993a8; text-align: right; }
+.char-count.over { color: #c53d3d; font-weight: 700; }
+.edit-fields .field { flex: 1 1 100%; }
+.task-description { margin: 4px 0 6px; font-size: 13px; color: #6f697d; overflow-wrap: anywhere; }
+
+/* Toasts */
+.toast-stack {
+  position: fixed; top: 80px; right: 20px; z-index: 50;
+  display: flex; flex-direction: column; gap: 10px; width: min(360px, calc(100vw - 40px));
+}
+.toast {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  background: #fff; border-radius: 11px; border-left: 5px solid #2e9e6a;
+  box-shadow: 0 8px 24px rgba(41, 36, 59, 0.16);
+  animation: toast-in 0.2s ease;
+}
+.toast.error { border-left-color: #c53d3d; }
+.toast p { flex: 1; font-size: 14px; color: #29243b; }
+.toast-icon {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: #e5f6ee; color: #1f7d52; font-weight: 700; flex-shrink: 0;
+}
+.toast.error .toast-icon { background: #fde6e6; color: #c53d3d; }
+.toast button { border: none; background: none; font-size: 20px; color: #9993a8; cursor: pointer; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } }
+
+/* Delete confirmation */
+.dialog-backdrop {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+  background: rgba(41, 36, 59, 0.45); padding: 20px;
+}
+.dialog { width: min(420px, 100%); padding: 26px; background: #fff; border-radius: 15px; }
+.dialog h2 { font-size: 19px; margin-bottom: 10px; color: #29243b; }
+.dialog p { font-size: 14px; line-height: 1.5; color: #6f697d; overflow-wrap: anywhere; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.dialog-actions button { padding: 10px 18px; border: none; border-radius: 9px; font-weight: 600; cursor: pointer; }
+.dialog-cancel { background: #eee8ff; color: #5a3dbb; }
+.dialog-delete { background: #c53d3d; color: #fff; }
+
+/* Empty state */
+.empty-state .clear-filters {
+  margin-top: 14px; padding: 9px 18px; border: none; border-radius: 9px;
+  background: #eee8ff; color: #5a3dbb; font-weight: 600; cursor: pointer;
+}

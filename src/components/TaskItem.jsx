@@ -4,15 +4,19 @@ import {
   PRIORITIES,
   PRIORITY_LABELS,
   REMINDER_OPTIONS,
+  DESCRIPTION_MAX,
   formatDate,
   getReminderStatus,
-  getReminderText
+  getReminderText,
+  validateTask
 } from "../utils/taskUtils";
 
-function TaskItem({ task, onToggle, onDelete, onEdit }) {
+function TaskItem({ task, onToggle, onDelete, onEdit, notify }) {
 
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(task.title);
+  const [editDescription, setEditDescription] = useState(task.description);
+  const [errors, setErrors] = useState({});
   const [editDate, setEditDate] = useState(task.dueDate);
   const [editPriority, setEditPriority] = useState(task.priority);
   const [editRemind, setEditRemind] = useState(task.remindDays);
@@ -23,6 +27,8 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
   // Start editing
   const startEditing = () => {
     setEditTitle(task.title);
+    setEditDescription(task.description);
+    setErrors({});
     setEditDate(task.dueDate);
     setEditPriority(task.priority);
     setEditRemind(task.remindDays);
@@ -36,14 +42,17 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
 
   // Save edited task
   const saveEdit = () => {
-    const trimmed = editTitle.trim();
+    const found = validateTask({ title: editTitle, description: editDescription });
+    setErrors(found);
 
-    if (trimmed === "") {
+    if (Object.keys(found).length > 0) {
+      notify("error", "Changes not saved. Please fix the highlighted fields.");
       return;
     }
 
     onEdit(task.id, {
-      title: trimmed,
+      title: editTitle.trim(),
+      description: editDescription.trim(),
       dueDate: editDate,
       priority: editPriority,
       remindDays: editRemind
@@ -53,7 +62,7 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
 
   // Keyboard controls
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") saveEdit();
+    if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") saveEdit();
     if (e.key === "Escape") cancelEditing();
   };
 
@@ -67,14 +76,32 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
       {isEditing ? (
 
         <div className="edit-fields" onKeyDown={handleKeyDown}>
-          <input
-            className="edit-input"
-            type="text"
-            value={editTitle}
-            onChange={(e) => setEditTitle(e.target.value)}
-            autoFocus
-            aria-label="Edit task title"
-          />
+          <div className="field">
+            <input
+              className={`edit-input ${errors.title ? "invalid" : ""}`}
+              type="text"
+              value={editTitle}
+              onChange={(e) => setEditTitle(e.target.value)}
+              autoFocus
+              aria-label="Edit task title"
+              aria-invalid={Boolean(errors.title)}
+            />
+            {errors.title && <p className="field-error">{errors.title}</p>}
+          </div>
+          <div className="field">
+            <textarea
+              className={errors.description ? "invalid" : ""}
+              value={editDescription}
+              onChange={(e) => setEditDescription(e.target.value)}
+              placeholder="Description (optional)"
+              aria-label="Edit task description"
+              aria-invalid={Boolean(errors.description)}
+            />
+            {errors.description && <p className="field-error">{errors.description}</p>}
+            <p className={`char-count ${editDescription.length > DESCRIPTION_MAX ? "over" : ""}`}>
+              {editDescription.length}/{DESCRIPTION_MAX}
+            </p>
+          </div>
           <input
             className="edit-date"
             type="date"
@@ -118,6 +145,9 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
 
           <div className="task-text">
             <span className="task-title">{task.title}</span>
+            {task.description && (
+              <p className="task-description">{task.description}</p>
+            )}
 
             <div className="task-meta">
               <em className={`priority-badge ${task.priority}`}>
